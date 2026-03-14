@@ -739,7 +739,7 @@ function removeStaffMember(name) {
 // ── Google Drive Sync ──
 const GAS_URL_KEY = 'schedule_gas_url';
 
-function getGasUrl() { return localStorage.getItem(GAS_URL_KEY) || ''; }
+function getGasUrl() { return localStorage.getItem(GAS_URL_KEY) || 'https://script.google.com/macros/s/AKfycbzmRT4Bqdsurms-7gMxEotc2xcX1s3VrgV9IFVa3-vZORRka-Yop0-utq4nBfaHFPqU/exec'; }
 function saveGasUrl() {
   const url = document.getElementById('gas-url-input').value.trim();
   if (!url) return;
