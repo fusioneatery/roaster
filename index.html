@@ -1029,7 +1029,7 @@ let activeCell = null;
 function getNextMonday() {
   const d = new Date(), day = d.getDay();
   d.setDate(d.getDate() + (day === 0 ? 1 : 8 - day));
-  return d.toISOString().split('T')[0];
+  return toISODate(d);
 }
 
 // ── Week Picker ──
@@ -1055,7 +1055,12 @@ function fmtDate(d) {
   return `${dd}/${mm}/${d.getFullYear()}`;
 }
 
-function toISODate(d) { return d.toISOString().split('T')[0]; }
+function toISODate(d) {
+  const yyyy = d.getFullYear();
+  const mm = String(d.getMonth()+1).padStart(2,'0');
+  const dd = String(d.getDate()).padStart(2,'0');
+  return `${yyyy}-${mm}-${dd}`;
+}
 
 const DAY_NAMES_SHORT = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
 
